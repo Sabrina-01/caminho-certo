@@ -1,0 +1,36 @@
+package br.univali.caminhocerto.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+
+@Composable
+fun App(vm: JogoViewModel = viewModel()) {
+    val nav = rememberNavController()
+    val estado by vm.estado.collectAsStateWithLifecycle()
+
+    NavHost(navController = nav, startDestination = "menu") {
+        composable("menu") {
+            MenuScreen(
+                estado = estado,
+                onAbrir = { id -> vm.abrir(id); nav.navigate("jogo") },
+                onZerar = vm::zerarProgresso
+            )
+        }
+        composable("jogo") {
+            JogoScreen(
+                estado = estado,
+                onAndar = vm::andar,
+                onDesfazer = vm::desfazer,
+                onRecomecar = vm::recomecar,
+                onDica = vm::pedirDica,
+                onProximo = { id -> vm.abrir(id) },
+                onSair = { vm.sair(); nav.popBackStack() }
+            )
+        }
+    }
+}

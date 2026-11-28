@@ -1,0 +1,130 @@
+# Caminho Certo
+
+Um jogo de labirintos para Android em que o próprio labirinto ensina as regras. Você atravessa uma carta até a saída. A cada labirinto aparece uma ideia nova: portas que só abrem com a seta para cima, giros da carta, o outro lado da carta e saídas que exigem uma sequência de giros. Não há tutorial em texto: aprende-se jogando.
+
+Trabalho final de Programação de Dispositivos Móveis (Univali, Itajaí), professor Thiago Felski Pereira.
+
+> Inspirado no jogo de cartas One Card Maze — onecardmaze.com. Nome, arte, labirintos e código deste projeto são próprios.
+
+## Capturas de tela
+
+As quatro capturas do app em execução estão pendentes.
+
+| Arquivo previsto | O que precisa aparecer |
+|---|---|
+| `docs/menu.png` | Menu com os níveis e o estado dos labirintos. |
+| `docs/porta-bloqueada.png` | Porta com a seta fora da orientação correta e aviso visível após a tentativa de atravessar. |
+| `docs/giro.png` | Carta após pisar no ícone de giro, com a orientação alterada. |
+| `docs/outro-lado.png` | Face B do labirinto após passar pelo ícone de virar. |
+
+## Como jogar
+
+- Os botões ↑ ← ↓ → são direções **da tela**. Quando a carta gira, o que cada botão faz no cartão muda.
+- Uma **porta** (barra laranja com seta branca) só abre quando a seta aponta **para cima na tela**. O triângulo laranja no topo do mapa marca esse "para cima".
+- O ícone de **seta circular** gira a carta um quarto de volta (sentido horário) ao chegar nele.
+- O ícone de **duas setas opostas** vira a carta: o jogador passa para o outro lado, na mesma posição.
+- Algumas saídas só valem depois de uma **sequência de rotações** (o aviso diz qual).
+- **Desfazer** volta o último movimento. **Rastro** lista, por passo, qual lado da carta estava "para cima".
+- **Dica**: três níveis (a regra, onde olhar, o próximo passo). Nunca mostra a solução inteira.
+
+## Eixo de ampliação E3 — Dicas progressivas
+
+O botão **Dica** oferece ajuda em três etapas. A primeira lembra a regra do labirinto. A segunda destaca no mapa um ponto relevante, como uma porta ou um ícone. A terceira indica um único movimento a partir da posição atual. Por exemplo, diante de uma porta fechada, o jogador pode pedir uma orientação e ainda decidir como continuar.
+
+A lógica está em `domain/Dicas.kt`. A segunda e a terceira dicas consultam o caminho calculado por `resolver` a partir do estado atual. Quando a saída está inacessível desse ponto, o jogo sugere desfazer movimentos.
+
+## Progressão
+
+3 níveis, 12 labirintos. Um labirinto abre quando o anterior é concluído. O nível seguinte abre ao concluir 3 labirintos do nível atual. Labirintos trancados mostram o motivo na lista. O progresso fica salvo no aparelho (Room) e pode ser zerado no menu.
+
+## Como compilar
+
+Requisitos: Android Studio recente (usa AGP 9.4.1, Kotlin 2.2.10) e JDK 17 ou superior.
+
+1. `git clone` este repositório e abra a pasta no Android Studio.
+2. Aguarde o Gradle sincronizar (o `local.properties` é criado pelo próprio Android Studio e não vai para o Git).
+3. Rode no emulador ou no celular (Run). Ou, pelo terminal: `./gradlew assembleDebug`. O APK sai em `app/build/outputs/apk/debug/app-debug.apk`.
+   No Windows (PowerShell), use `.\gradlew.bat assembleDebug`. O projeto usa o Android SDK 37 e requer um aparelho ou emulador com API 26 ou superior.
+4. Testes: `./gradlew testDebugUnitTest` (rodam na JVM, sem emulador). No PowerShell, use `.\gradlew.bat testDebugUnitTest`.
+
+O app funciona offline e sem conta. Não usa permissões nem chaves de API.
+
+## Arquitetura
+
+```
+domain/   regra do jogo, sem Android: Direcao, Labirinto, EstadoJogo, Regras (mover, desfazer),
+          Solver (busca o menor caminho), Dicas, Progressao, Validacao
+data/     leitura do JSON (LabirintoJson), assets, Room (progresso)
+ui/       JogoViewModel (um UiState via StateFlow), telas Compose, desenho do mapa
+```
+
+- **Estado único e imutável**: `UiState` (com `EstadoJogo` dentro) no `JogoViewModel`, exposto como `StateFlow` e lido com `collectAsStateWithLifecycle()`.
+- **Regra pura**: `fun mover(estado: EstadoJogo, direcao: Direcao): EstadoJogo` em `domain/Regras.kt`. Nenhuma regra mora em `@Composable`.
+- **Giro é estado**: a carta gira porque `posicao.giros` mudou; o desenho só anima até `giros * 90°`.
+- **Testes** em `app/src/test/`: movimento, porta bloqueada com mensagem, giro que abre porta, desfazer, sequência de saída, virar, rastro, dicas, progressão, e um teste que **resolve os 12 labirintos do JSON real** com a mesma função `mover`.
+
+## Formato dos labirintos
+
+Os labirintos são dados em `app/src/main/assets/labirintos.json`. **Para acrescentar um labirinto, edite só esse arquivo**: a interface não muda. Ao abrir o app, cada labirinto é validado (`domain/Validacao.kt`) e o erro diz qual labirinto e o que está errado. Os testes também conferem que todo labirinto tem solução.
+
+Um labirinto é um grafo: pontos (nós) ligados por passagens retas. Exemplo completo (os comentários `//` são só explicação; JSON de verdade não aceita comentários):
+
+```jsonc
+{
+  "formato": 1,
+  "labirintos": [
+    {
+      "id": "exemplo-01",          // identificador único (é o que o progresso guarda)
+      "nome": "Porta e giro",      // nome mostrado no menu
+      "nivel": 2,                  // nível (1, 2, 3...)
+      "nivelNome": "Giros",        // nome do nível (igual em todos os labirintos do nível)
+      "ordem": 1,                  // posição dentro do nível: 1, 2, 3... sem repetir
+      "novaMecanica": "giro",      // opcional: a mecânica que este labirinto ensina
+      "mecanicas": ["percurso", "porta", "giro"],  // tudo o que aparece nele
+      "dica": "Uma porta só abre com a seta para cima.",  // dica de nível 1
+      "inicio": "a",               // nó onde o jogador começa
+      "saida": {
+        "no": "c",                 // nó da saída (sem ícone)
+        "sequencia": [90]          // opcional: rotações exigidas ao chegar, em graus
+      },
+      "nos": [                     // pontos do mapa: x e y inteiros (y cresce para baixo)
+        { "id": "a", "x": 0, "y": 0 },
+        { "id": "b", "x": 2, "y": 0 },
+        { "id": "d", "x": 2, "y": 2 },
+        { "id": "c", "x": 4, "y": 0 }
+        // "face": "B" coloca o nó do outro lado da carta (padrão é "A")
+      ],
+      "arestas": [                 // passagens: sempre horizontais ou verticais
+        { "de": "a", "para": "b" },
+        { "de": "b", "para": "d" },
+        // porta: a seta está impressa na carta e pode ser CIMA, DIREITA, BAIXO ou ESQUERDA
+        { "de": "b", "para": "c", "seta": "ESQUERDA" }
+      ],
+      "icones": [                  // ícones em nós
+        { "no": "d", "tipo": "GIRO" }
+        // { "no": "x", "tipo": "VIRAR", "destino": "x2" }  // x2: outra face, mesma posição
+      ]
+    }
+  ]
+}
+```
+
+Regras que a validação confere: ids únicos, início e saída existentes, passagens retas, no máximo uma passagem por direção em cada nó, `VIRAR` com destino na outra face e na mesma posição, saída sem ícone.
+
+Conta da porta: ela abre quando `(seta + giros) mod 4` aponta para cima, com CIMA=0, DIREITA=1, BAIXO=2, ESQUERDA=3.
+
+## Uso de IA (declaração)
+
+A documentação original registra o uso do Claude (Anthropic) como assistente no projeto. A equipe ainda precisa identificar os arquivos ou atividades em que utilizou essa ferramenta. O ChatGPT auxiliou na revisão deste README, comparando o roteiro de entrega com os arquivos fornecidos.
+
+**Conferência documental.** Na revisão, foram identificados 12 labirintos no JSON e 23 testes no código-fonte (13 de regras, 4 de progressão e 6 relacionados ao JSON). A implementação das três etapas de dica foi conferida em `Dicas.kt`.
+
+**Validação pela equipe.** O roteiro de entrega informa que os 23 testes passaram em uma execução anterior. Falta registrar a execução final pela equipe, o aparelho ou emulador utilizado, os comportamentos observados durante o jogo e eventuais correções.
+
+## Equipe
+
+Ver [EQUIPE.md](EQUIPE.md).
+
+## Licença
+
+MIT. Ver [LICENSE](LICENSE).

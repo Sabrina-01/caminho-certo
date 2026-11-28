@@ -1,0 +1,1104 @@
+{
+  "formato": 1,
+  "labirintos": [
+    {
+      "id": "n1-01",
+      "nome": "Primeiro passo",
+      "nivel": 1,
+      "nivelNome": "Caminhos e portas",
+      "ordem": 1,
+      "novaMecanica": "percurso",
+      "mecanicas": [
+        "percurso"
+      ],
+      "dica": "Siga o caminho com os olhos. Nem todo ramo leva até a saída.",
+      "inicio": "a",
+      "saida": {
+        "no": "d"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "e",
+          "x": 4,
+          "y": 2
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        },
+        {
+          "de": "b",
+          "para": "e"
+        }
+      ],
+      "icones": []
+    },
+    {
+      "id": "n1-02",
+      "nome": "Bifurcações",
+      "nivel": 1,
+      "nivelNome": "Caminhos e portas",
+      "ordem": 2,
+      "mecanicas": [
+        "percurso"
+      ],
+      "dica": "Quando um ramo termina sem saída, volte e tente outro.",
+      "inicio": "a",
+      "saida": {
+        "no": "h"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "b",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "d",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "e",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": "f",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "g",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "h",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "i",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "id": "j",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        },
+        {
+          "de": "c",
+          "para": "e"
+        },
+        {
+          "de": "e",
+          "para": "f"
+        },
+        {
+          "de": "f",
+          "para": "g"
+        },
+        {
+          "de": "g",
+          "para": "h"
+        },
+        {
+          "de": "g",
+          "para": "i"
+        },
+        {
+          "de": "b",
+          "para": "j"
+        }
+      ],
+      "icones": []
+    },
+    {
+      "id": "n1-03",
+      "nome": "A porta",
+      "nivel": 1,
+      "nivelNome": "Caminhos e portas",
+      "ordem": 3,
+      "novaMecanica": "porta",
+      "mecanicas": [
+        "percurso",
+        "porta"
+      ],
+      "dica": "Uma porta só abre quando a seta dela aponta para cima, na tela.",
+      "inicio": "a",
+      "saida": {
+        "no": "e"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "d",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "e",
+          "x": 4,
+          "y": 0
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c",
+          "seta": "CIMA"
+        },
+        {
+          "de": "b",
+          "para": "d",
+          "seta": "DIREITA"
+        },
+        {
+          "de": "d",
+          "para": "e"
+        },
+        {
+          "de": "c",
+          "para": "e"
+        }
+      ],
+      "icones": []
+    },
+    {
+      "id": "n1-04",
+      "nome": "Duas portas",
+      "nivel": 1,
+      "nivelNome": "Caminhos e portas",
+      "ordem": 4,
+      "mecanicas": [
+        "percurso",
+        "porta"
+      ],
+      "dica": "Olhe a seta de cada porta, não a direção em que você anda.",
+      "inicio": "a",
+      "saida": {
+        "no": "h"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "i",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "e",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "f",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "id": "g",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "id": "h",
+          "x": 6,
+          "y": 0
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c",
+          "seta": "ESQUERDA"
+        },
+        {
+          "de": "c",
+          "para": "i"
+        },
+        {
+          "de": "b",
+          "para": "d",
+          "seta": "CIMA"
+        },
+        {
+          "de": "d",
+          "para": "e",
+          "seta": "CIMA"
+        },
+        {
+          "de": "e",
+          "para": "g",
+          "seta": "CIMA"
+        },
+        {
+          "de": "g",
+          "para": "h"
+        },
+        {
+          "de": "d",
+          "para": "f",
+          "seta": "BAIXO"
+        },
+        {
+          "de": "f",
+          "para": "g"
+        }
+      ],
+      "icones": []
+    },
+    {
+      "id": "n2-01",
+      "nome": "O giro",
+      "nivel": 2,
+      "nivelNome": "Giros e o outro lado",
+      "ordem": 1,
+      "novaMecanica": "giro",
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "porta"
+      ],
+      "dica": "O ícone de seta circular gira a carta. Depois do giro, as setas apontam para outros lados.",
+      "inicio": "a",
+      "saida": {
+        "no": "e"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "e",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "b",
+          "para": "d",
+          "seta": "ESQUERDA"
+        },
+        {
+          "de": "d",
+          "para": "e"
+        }
+      ],
+      "icones": [
+        {
+          "no": "c",
+          "tipo": "GIRO"
+        }
+      ]
+    },
+    {
+      "id": "n2-02",
+      "nome": "Meia volta",
+      "nivel": 2,
+      "nivelNome": "Giros e o outro lado",
+      "ordem": 2,
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "porta"
+      ],
+      "dica": "Cada giro é um quarto de volta. Esta porta precisa de meia volta.",
+      "inicio": "a",
+      "saida": {
+        "no": "e"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "e",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "id": "f",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "b",
+          "para": "f"
+        },
+        {
+          "de": "b",
+          "para": "d",
+          "seta": "BAIXO"
+        },
+        {
+          "de": "d",
+          "para": "e"
+        }
+      ],
+      "icones": [
+        {
+          "no": "c",
+          "tipo": "GIRO"
+        }
+      ]
+    },
+    {
+      "id": "n2-03",
+      "nome": "Do outro lado",
+      "nivel": 2,
+      "nivelNome": "Giros e o outro lado",
+      "ordem": 3,
+      "novaMecanica": "virar",
+      "mecanicas": [
+        "percurso",
+        "virar"
+      ],
+      "dica": "O ícone de duas setas opostas vira a carta: o caminho continua do outro lado.",
+      "inicio": "a",
+      "saida": {
+        "no": "f2"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "c2",
+          "x": 2,
+          "y": 0,
+          "face": "B"
+        },
+        {
+          "id": "e2",
+          "x": 4,
+          "y": 0,
+          "face": "B"
+        },
+        {
+          "id": "f2",
+          "x": 4,
+          "y": 2,
+          "face": "B"
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "b",
+          "para": "d"
+        },
+        {
+          "de": "c2",
+          "para": "e2"
+        },
+        {
+          "de": "e2",
+          "para": "f2"
+        }
+      ],
+      "icones": [
+        {
+          "no": "c",
+          "tipo": "VIRAR",
+          "destino": "c2"
+        }
+      ]
+    },
+    {
+      "id": "n2-04",
+      "nome": "Ida e volta",
+      "nivel": 2,
+      "nivelNome": "Giros e o outro lado",
+      "ordem": 4,
+      "mecanicas": [
+        "percurso",
+        "virar"
+      ],
+      "dica": "Há lugares que só existem de um lado. Vá ao outro lado e volte por um ponto diferente.",
+      "inicio": "a",
+      "saida": {
+        "no": "h"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "g",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "h",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "b2",
+          "x": 2,
+          "y": 0,
+          "face": "B"
+        },
+        {
+          "id": "c2",
+          "x": 2,
+          "y": 2,
+          "face": "B"
+        },
+        {
+          "id": "g2",
+          "x": 4,
+          "y": 2,
+          "face": "B"
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "g",
+          "para": "h"
+        },
+        {
+          "de": "b2",
+          "para": "c2"
+        },
+        {
+          "de": "c2",
+          "para": "g2"
+        }
+      ],
+      "icones": [
+        {
+          "no": "b",
+          "tipo": "VIRAR",
+          "destino": "b2"
+        },
+        {
+          "no": "g2",
+          "tipo": "VIRAR",
+          "destino": "g"
+        }
+      ]
+    },
+    {
+      "id": "n3-01",
+      "nome": "Girar e virar",
+      "nivel": 3,
+      "nivelNome": "Combinações e planejamento",
+      "ordem": 1,
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "porta",
+        "virar"
+      ],
+      "dica": "O giro que você fez continua valendo quando você volta para o outro lado.",
+      "inicio": "a",
+      "saida": {
+        "no": "c"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "id": "b2",
+          "x": 2,
+          "y": 2,
+          "face": "B"
+        },
+        {
+          "id": "d2",
+          "x": 4,
+          "y": 2,
+          "face": "B"
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c",
+          "seta": "ESQUERDA"
+        },
+        {
+          "de": "b2",
+          "para": "d2"
+        }
+      ],
+      "icones": [
+        {
+          "no": "b",
+          "tipo": "VIRAR",
+          "destino": "b2"
+        },
+        {
+          "no": "b2",
+          "tipo": "VIRAR",
+          "destino": "b"
+        },
+        {
+          "no": "d2",
+          "tipo": "GIRO"
+        }
+      ]
+    },
+    {
+      "id": "n3-02",
+      "nome": "A ordem importa",
+      "nivel": 3,
+      "nivelNome": "Combinações e planejamento",
+      "ordem": 2,
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "porta"
+      ],
+      "dica": "A primeira porta pede um giro e a segunda pede dois. Não gire antes da hora.",
+      "inicio": "a",
+      "saida": {
+        "no": "i"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": "d",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "e",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "f",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "id": "g",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "h",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "i",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        },
+        {
+          "de": "c",
+          "para": "e",
+          "seta": "ESQUERDA"
+        },
+        {
+          "de": "e",
+          "para": "f"
+        },
+        {
+          "de": "e",
+          "para": "g"
+        },
+        {
+          "de": "g",
+          "para": "h",
+          "seta": "BAIXO"
+        },
+        {
+          "de": "h",
+          "para": "i"
+        }
+      ],
+      "icones": [
+        {
+          "no": "d",
+          "tipo": "GIRO"
+        },
+        {
+          "no": "f",
+          "tipo": "GIRO"
+        }
+      ]
+    },
+    {
+      "id": "n3-03",
+      "nome": "Saída trancada",
+      "nivel": 3,
+      "nivelNome": "Combinações e planejamento",
+      "ordem": 3,
+      "novaMecanica": "sequencia",
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "sequencia"
+      ],
+      "dica": "A saída só vale com a sequência de rotações certa. Leia o aviso para saber qual.",
+      "inicio": "a",
+      "saida": {
+        "no": "d",
+        "sequencia": [
+          90,
+          180
+        ]
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "e",
+          "x": 6,
+          "y": 2
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        },
+        {
+          "de": "c",
+          "para": "e"
+        }
+      ],
+      "icones": [
+        {
+          "no": "b",
+          "tipo": "GIRO"
+        }
+      ]
+    },
+    {
+      "id": "n3-04",
+      "nome": "Desafio final",
+      "nivel": 3,
+      "nivelNome": "Combinações e planejamento",
+      "ordem": 4,
+      "mecanicas": [
+        "giro",
+        "percurso",
+        "porta",
+        "sequencia",
+        "virar"
+      ],
+      "dica": "Planeje do fim para o começo: a saída pede três giros seguidos. Descubra onde cada giro cabe.",
+      "inicio": "a",
+      "saida": {
+        "no": "x2",
+        "sequencia": [
+          90,
+          180,
+          270
+        ]
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "id": "c",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "id": "m",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "id": "e",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "id": "h",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "b2",
+          "x": 2,
+          "y": 6,
+          "face": "B"
+        },
+        {
+          "id": "f2",
+          "x": 4,
+          "y": 6,
+          "face": "B"
+        },
+        {
+          "id": "k2",
+          "x": 0,
+          "y": 6,
+          "face": "B"
+        },
+        {
+          "id": "h2",
+          "x": 4,
+          "y": 2,
+          "face": "B"
+        },
+        {
+          "id": "i2",
+          "x": 2,
+          "y": 2,
+          "face": "B"
+        },
+        {
+          "id": "x2",
+          "x": 2,
+          "y": 0,
+          "face": "B"
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "c",
+          "seta": "ESQUERDA"
+        },
+        {
+          "de": "c",
+          "para": "m"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        },
+        {
+          "de": "d",
+          "para": "e"
+        },
+        {
+          "de": "d",
+          "para": "h",
+          "seta": "BAIXO"
+        },
+        {
+          "de": "b2",
+          "para": "f2"
+        },
+        {
+          "de": "b2",
+          "para": "k2"
+        },
+        {
+          "de": "h2",
+          "para": "i2"
+        },
+        {
+          "de": "i2",
+          "para": "x2"
+        }
+      ],
+      "icones": [
+        {
+          "no": "b",
+          "tipo": "VIRAR",
+          "destino": "b2"
+        },
+        {
+          "no": "b2",
+          "tipo": "VIRAR",
+          "destino": "b"
+        },
+        {
+          "no": "h",
+          "tipo": "VIRAR",
+          "destino": "h2"
+        },
+        {
+          "no": "d",
+          "tipo": "GIRO"
+        },
+        {
+          "no": "f2",
+          "tipo": "GIRO"
+        },
+        {
+          "no": "k2",
+          "tipo": "GIRO"
+        },
+        {
+          "no": "i2",
+          "tipo": "GIRO"
+        }
+      ]
+    }
+  ]
+}

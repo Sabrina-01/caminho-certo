@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ícone próprio: um caminho em ângulos retos que termina numa estrela (a saída). -->
+    <path
+        android:strokeColor="#F4E9CD"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,78 L30,54 L54,54 L54,34 L78,34" />
+    <path
+        android:fillColor="#F2C230"
+        android:pathData="M78,24 L81,31 L89,32 L83,37 L85,45 L78,41 L71,45 L73,37 L67,32 L75,31 Z" />
+    <path
+        android:fillColor="#3AA655"
+        android:pathData="M30,78 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+</vector>
