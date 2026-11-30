@@ -130,7 +130,7 @@ O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um ass
 
 - Os 23 testes automáticos da regra do jogo (app/src/test/) foram executados durante o desenvolvimento com o Claude e passaram, incluindo um teste que resolve os 12 labirintos do arquivo labirintos.json real usando a mesma função mover do jogo.
 - A compilação (assembleDebug) também foi executada com sucesso nesse ambiente. O APK gerado não declara permissão de internet.
-- Depois, o Dhavi fez alterações apenas em comentários e documentação do pacote domain/. Foi conferido, comparando com a versão anterior, que nenhuma linha de código mudou.
+- Depois, o Dhavi fez alterações apenas em comentários e documentação (pacote domain/, README, EQUIPE.md e docs/). Foi conferido, comparando com a versão anterior, que nenhuma linha de código mudou.
 - O app ainda não foi testado em celular ou emulador pela equipe. Essa verificação, a captura de telas e a publicação do APK estão pendentes.
 
 ## Equipe
