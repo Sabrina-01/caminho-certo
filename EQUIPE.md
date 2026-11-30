@@ -5,7 +5,7 @@
 
 | Nome | Usuário no GitHub | Responde por |
 |---|---|---|
-| Dhavi Ioshua Grandó Da Silva | (seu usuário) | Regras do jogo e testes: pacote `domain/` e `app/src/test/` (sugestão) |
+| Dhavi Ioshua Grandó Da Silva | [dhavigrando](https://github.com/dhavigrando) | Regras do jogo e testes: pacote `domain/` e `app/src/test/` |
 | Sabrina F. Medeiros | (usuário dela) | Interface: `ui/MapaLabirinto.kt`, `ui/JogoScreen.kt`, `ui/MenuScreen.kt` (sugestão) |
 | (terceiro integrante) | (usuário) | Dados, persistência e publicação: `assets/labirintos.json`, pacote `data/`, README, Release (sugestão) |
 
