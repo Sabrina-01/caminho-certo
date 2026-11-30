@@ -115,11 +115,20 @@ Conta da porta: ela abre quando `(seta + giros) mod 4` aponta para cima, com CIM
 
 ## Uso de IA (declaração)
 
-A documentação original registra o uso do Claude (Anthropic) como assistente no projeto. A equipe ainda precisa identificar os arquivos ou atividades em que utilizou essa ferramenta. O ChatGPT auxiliou na revisão deste README, comparando o roteiro de entrega com os arquivos fornecidos.
+O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um assistente de IA. O ChatGPT auxiliou na revisão deste README, comparando o roteiro de entrega com os arquivos fornecidos.
 
-**Conferência documental.** Na revisão, foram identificados 12 labirintos no JSON e 23 testes no código-fonte (13 de regras, 4 de progressão e 6 relacionados ao JSON). A implementação das três etapas de dica foi conferida em `Dicas.kt`.
+**Onde o Claude foi usado.**
 
-**Validação pela equipe.** O roteiro de entrega informa que os 23 testes passaram em uma execução anterior. Falta registrar a execução final pela equipe, o aparelho ou emulador utilizado, os comportamentos observados durante o jogo e eventuais correções.
+- **Estrutura do projeto**: a organização em `domain/`, `data/` e `ui/`.
+- **Regras do jogo** (`domain/`): `mover`, `desfazer`, a conta da porta, os ícones de giro e de virar, a sequência exigida na saída, a progressão e a validação dos labirintos. Os comentários que explicam o porquê de cada passo também foram escritos com ajuda do Claude.
+- **Solver** (`domain/Solver.kt`): a busca em largura sobre `mover` e as dicas que dependem dela (`domain/Dicas.kt`).
+- **Desenho em Canvas** (`ui/MapaLabirinto.kt`): o mapa do labirinto e a rotação animada da carta.
+- **Testes** (`app/src/test/`): os testes de regras, progressão e dos labirintos do JSON.
+- **README** e demais documentos do repositório.
+
+**O que verificamos.**
+
+PREENCHER:
 
 ## Equipe
 
