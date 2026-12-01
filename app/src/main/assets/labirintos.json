@@ -1099,6 +1099,69 @@
           "tipo": "GIRO"
         }
       ]
+      },
+    {
+      "id": "n1-05",
+      "nome": "Caminho da porta",
+      "nivel": 1,
+      "nivelNome": "Caminhos e portas",
+      "ordem": 5,
+      "mecanicas": [
+        "percurso",
+        "porta"
+      ],
+      "dica": "Verifique se a seta da porta aponta para cima antes de atravessar.",
+      "inicio": "a",
+      "saida": {
+        "no": "d"
+      },
+      "nos": [
+        {
+          "id": "a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "id": "b",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "id": "c",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "id": "d",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "id": "e",
+          "x": 2,
+          "y": 4
+        }
+      ],
+      "arestas": [
+        {
+          "de": "a",
+          "para": "b"
+        },
+        {
+          "de": "b",
+          "para": "e"
+        },
+        {
+          "de": "b",
+          "para": "c",
+          "seta": "CIMA"
+        },
+        {
+          "de": "c",
+          "para": "d"
+        }
+      ],
+      "icones": []
     }
   ]
 }
