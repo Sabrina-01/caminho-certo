@@ -86,7 +86,7 @@ fun JogoScreen(
 
         val dica = estado.dica
         if (dica != null) {
-            Box(Modifier.fillMaxWidth().background(Color(0xFFFBE3F0), RoundedCornerShape(10.dp)).padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().background(Cores.CartaA).border(1.dp, Cores.Porta).padding(12.dp)) {
                 Text("Dica ${dica.nivel} de 3: ${dica.texto}", color = Cores.Texto, fontSize = 15.sp)
             }
         }
