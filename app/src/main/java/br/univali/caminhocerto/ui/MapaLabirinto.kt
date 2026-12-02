@@ -57,12 +57,24 @@ fun MapaLabirinto(estado: EstadoJogo, dica: Dica?, modifier: Modifier = Modifier
             // a carta
             val folga = margem * 0.55f
             val topo = Offset(inicioX - folga, inicioY - folga)
-            drawRoundRect(
-                color = corCarta,
-                topLeft = topo,
-                size = Size((maxX - minX) * escala + 2 * folga, (maxY - minY) * escala + 2 * folga),
-                cornerRadius = CornerRadius(lado * 0.05f)
-            )
+            val tamanho = Size((maxX - minX) * escala + 2 * folga, (maxY - minY) * escala + 2 * folga)
+            drawRect(corCarta, topo, tamanho)
+            drawRect(Cores.Texto, topo, tamanho, style = Stroke(lado * 0.006f))
+            val recuo = lado * 0.012f
+            if (face == "A") {
+                drawRect(Cores.Texto, topo + Offset(recuo, recuo),
+                    Size(tamanho.width - 2 * recuo, tamanho.height - 2 * recuo),
+                    style = Stroke(lado * 0.003f))
+            } else {
+                var x = recuo
+                while (x + recuo < tamanho.width) {
+                    for (y in listOf(0f, tamanho.height - recuo)) {
+                        drawLine(Cores.Texto, topo + Offset(x, y + recuo),
+                            topo + Offset(x + recuo, y), lado * 0.004f)
+                    }
+                    x += 2 * recuo
+                }
+            }
 
             // passagens
             val passagens = l.passagens.filter { l.no(it.de).face == face }
@@ -92,11 +104,17 @@ fun MapaLabirinto(estado: EstadoJogo, dica: Dica?, modifier: Modifier = Modifier
             for (n in l.nos.filter { it.face == face }) {
                 val c = ponto(n.x, n.y)
                 if (n.id == l.saida.no) {
-                    drawRoundRect(Cores.Saida, Offset(c.x - raio * 1.1f, c.y - raio * 1.1f), Size(raio * 2.2f, raio * 2.2f), CornerRadius(raio * 0.4f))
-                    drawCircle(corCarta, raio * 0.45f, c)
+                    drawCircle(Cores.CartaA, raio * 1.3f, c)
+                    val passo = raio * 0.6f
+                    val haste = Offset(c.x - passo, c.y - raio)
+                    drawLine(Cores.Saida, haste, haste + Offset(0f, 2 * raio), raio * 0.2f)
+                    for (linha in 0..1) for (coluna in 0..2) {
+                        val tinta = if ((linha + coluna) % 2 == 0) Cores.Texto else Cores.CartaA
+                        drawRect(tinta, haste + Offset(coluna * passo, linha * passo), Size(passo, passo))
+                    }
                 } else {
                     drawCircle(Cores.Corredor, raio, c)
-                    if (n.id == l.inicio) drawCircle(Cores.Jogador, raio * 0.45f, c)
+                    if (n.id == l.inicio) drawCircle(Cores.CartaA, raio * 0.45f, c)
                 }
                 when (l.iconeEm(n.id)?.tipo) {
                     TipoIcone.GIRO -> desenharGiro(c, raio, corCarta)
@@ -115,7 +133,14 @@ fun MapaLabirinto(estado: EstadoJogo, dica: Dica?, modifier: Modifier = Modifier
             val atual = l.no(estado.posicao.no)
             val centro = ponto(atual.x, atual.y)
             drawCircle(Color.White, raio * 1.15f, centro)
-            drawCircle(Cores.Jogador, raio * 0.9f, centro)
+            drawCircle(Cores.Jogador, raio * 0.43f, centro - Offset(0f, raio * 0.38f))
+            val peao = Path().apply {
+                moveTo(centro.x, centro.y - raio * 0.2f)
+                lineTo(centro.x + raio * 0.75f, centro.y + raio * 0.65f)
+                lineTo(centro.x - raio * 0.75f, centro.y + raio * 0.65f)
+                close()
+            }
+            drawPath(peao, Cores.Jogador)
         }
 
         // Marca fixa "para cima da tela": não gira com a carta.
