@@ -20,7 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.border
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,14 +60,14 @@ fun JogoScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text("Nível ${labirinto.nivel} · ${labirinto.nivelNome}", fontSize = 13.sp, color = Cores.Texto)
-        Text(labirinto.nome, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Cores.Texto)
+        Text("Capítulo ${labirinto.nivel} · ${labirinto.nivelNome}", fontSize = 13.sp, color = Cores.Texto)
+        Text(labirinto.nome, fontFamily = FontFamily.Serif, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Cores.Texto)
 
         MapaLabirinto(estado = jogo, dica = estado.dica)
 
         Text(
             "Carta em ${jogo.rotacao}° · lado ${jogo.face} · ${jogo.passos.size} movimentos. " +
-                "O triângulo laranja marca o \"para cima\" da tela.",
+                "O triângulo fixo marca o \"para cima\" da tela.",
             fontSize = 13.sp, color = Cores.Texto
         )
 
@@ -78,7 +79,7 @@ fun JogoScreen(
                 TipoAviso.VITORIA -> Cores.Vitoria
                 TipoAviso.INFO -> Cores.Info
             }
-            Box(Modifier.fillMaxWidth().background(cor, RoundedCornerShape(10.dp)).padding(12.dp)) {
+            Box(Modifier.fillMaxWidth().background(cor, RoundedCornerShape(2.dp)).padding(12.dp)) {
                 Text(aviso.texto, color = Cores.Texto, fontSize = 15.sp)
             }
         }
@@ -109,7 +110,7 @@ fun JogoScreen(
 
         // Rastro (R3c): para cada passo, o que era o "para cima" da tela no cartão.
         if (jogo.passos.isNotEmpty()) {
-            Text("Rastro", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Cores.Texto)
+            Text("Rastro", fontFamily = FontFamily.Serif, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Cores.Texto)
             for (linha in descreverRastro(jogo.passos).asReversed()) {
                 Text(linha, fontSize = 13.sp, color = Cores.Texto)
             }
@@ -121,11 +122,11 @@ fun JogoScreen(
 @Composable
 private fun Direcional(onAndar: (Direcao) -> Unit) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Button(onClick = { onAndar(Direcao.CIMA) }, modifier = Modifier.size(width = 84.dp, height = 56.dp)) { Text("↑", fontSize = 24.sp) }
+        Button(onClick = { onAndar(Direcao.CIMA) }, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(width = 72.dp, height = 56.dp)) { Text("↑", fontSize = 24.sp) }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Button(onClick = { onAndar(Direcao.ESQUERDA) }, modifier = Modifier.size(width = 84.dp, height = 56.dp)) { Text("←", fontSize = 24.sp) }
-            Button(onClick = { onAndar(Direcao.BAIXO) }, modifier = Modifier.size(width = 84.dp, height = 56.dp)) { Text("↓", fontSize = 24.sp) }
-            Button(onClick = { onAndar(Direcao.DIREITA) }, modifier = Modifier.size(width = 84.dp, height = 56.dp)) { Text("→", fontSize = 24.sp) }
+            Button(onClick = { onAndar(Direcao.ESQUERDA) }, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(width = 72.dp, height = 56.dp)) { Text("←", fontSize = 24.sp) }
+            Button(onClick = { onAndar(Direcao.DIREITA) }, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(width = 72.dp, height = 56.dp)) { Text("→", fontSize = 24.sp) }
         }
+        Button(onClick = { onAndar(Direcao.BAIXO) }, shape = RoundedCornerShape(4.dp), modifier = Modifier.size(width = 72.dp, height = 56.dp)) { Text("↓", fontSize = 24.sp) }
     }
 }
