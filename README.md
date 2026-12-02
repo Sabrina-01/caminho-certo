@@ -20,7 +20,7 @@ As quatro capturas do app em execução estão pendentes.
 ## Como jogar
 
 - Os botões ↑ ← ↓ → são direções **da tela**. Quando a carta gira, o que cada botão faz no cartão muda.
-- Uma **porta** (barra laranja com seta branca) só abre quando a seta aponta **para cima na tela**. O triângulo laranja no topo do mapa marca esse "para cima".
+- Uma **porta** (barra terracota com seta branca) só abre quando a seta aponta **para cima na tela**. O triângulo fixo no topo do mapa marca esse "para cima".
 - O ícone de **seta circular** gira a carta um quarto de volta (sentido horário) ao chegar nele.
 - O ícone de **duas setas opostas** vira a carta: o jogador passa para o outro lado, na mesma posição.
 - Algumas saídas só valem depois de uma **sequência de rotações** (o aviso diz qual).
@@ -115,7 +115,7 @@ Conta da porta: ela abre quando `(seta + giros) mod 4` aponta para cima, com CIM
 
 ## Uso de IA (declaração)
 
-O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um assistente de IA. O ChatGPT auxiliou na revisão deste README, comparando o roteiro de entrega com os arquivos fornecidos.
+O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um assistente de IA. O ChatGPT auxiliou na revisão deste README, na implementação da interface inspirada em cordel e na correção da referência de cor no painel de dicas.
 
 **Onde o Claude foi usado.**
 
@@ -131,7 +131,7 @@ O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um ass
 - Os 23 testes automáticos da regra do jogo (app/src/test/) foram executados durante o desenvolvimento com o Claude e passaram, incluindo um teste que resolve os 12 labirintos do arquivo labirintos.json real usando a mesma função mover do jogo.
 - A compilação (assembleDebug) também foi executada com sucesso nesse ambiente. O APK gerado não declara permissão de internet.
 - Depois, o Dhavi fez alterações apenas em comentários e documentação (pacote domain/, README, EQUIPE.md e docs/). Foi conferido, comparando com a versão anterior, que nenhuma linha de código mudou.
-- O app ainda não foi testado em celular ou emulador pela equipe. Essa verificação, a captura de telas e a publicação do APK estão pendentes.
+- Em 2 de dezembro de 2026, após a correção do painel de dicas, Sabrina testou o app no emulador Pixel 4 XL (API 29) do Android Studio e em um celular Android físico. O app funcionou nos dois ambientes.
 
 ## Equipe
 
