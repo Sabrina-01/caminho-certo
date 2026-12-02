@@ -25,7 +25,10 @@ fun App(vm: JogoViewModel = viewModel()) {
             composable("menu") {
                 MenuScreen(
                     estado = estado,
-                    onAbrir = { id -> vm.abrir(id); nav.navigate("jogo") },
+                    onAbrir = { id ->
+                        vm.abrir(id)
+                        nav.navigate("jogo") { launchSingleTop = true }
+                    },
                     onZerar = vm::zerarProgresso
                 )
             }
@@ -37,7 +40,13 @@ fun App(vm: JogoViewModel = viewModel()) {
                     onRecomecar = vm::recomecar,
                     onDica = vm::pedirDica,
                     onProximo = { id -> vm.abrir(id) },
-                    onSair = { vm.sair(); nav.popBackStack() }
+                    onSair = {
+                        // Durante a transição, a tela de jogo ainda pode receber eventos.
+                        if (nav.currentDestination?.route == "jogo") {
+                            nav.popBackStack("menu", inclusive = false)
+                            vm.sair()
+                        }
+                    }
                 )
             }
         }
