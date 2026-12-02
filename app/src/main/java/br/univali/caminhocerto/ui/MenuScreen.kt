@@ -1,16 +1,20 @@
 package br.univali.caminhocerto.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -33,7 +37,8 @@ fun MenuScreen(estado: UiState, onAbrir: (String) -> Unit, onZerar: () -> Unit) 
     var confirmar by remember { mutableStateOf(false) }
 
     Column(Modifier.fillMaxSize().background(Cores.Fundo).padding(16.dp)) {
-        Text("Caminho Certo", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = Cores.Texto)
+        Text("Caminho Certo", fontFamily = FontFamily.Serif, fontSize = 40.sp,
+            fontWeight = FontWeight.Black, color = Cores.Texto)
         Text(
             "Atravesse a carta até a saída. Cada labirinto ensina uma regra nova.",
             fontSize = 14.sp, color = Cores.Texto, modifier = Modifier.padding(bottom = 8.dp)
@@ -49,7 +54,7 @@ fun MenuScreen(estado: UiState, onAbrir: (String) -> Unit, onZerar: () -> Unit) 
                         item(key = "nivel-$nivel") {
                             val feitos = grupo.count { it.id in estado.concluidos }
                             Text(
-                                "Nível $nivel · ${grupo.first().nivelNome}  ($feitos/${grupo.size})",
+                                "Capítulo $nivel · ${grupo.first().nivelNome}  ($feitos/${grupo.size})",
                                 fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Cores.Texto,
                                 modifier = Modifier.padding(top = 12.dp)
                             )
@@ -82,22 +87,26 @@ private fun CartaoLabirinto(l: Labirinto, estado: UiState, onAbrir: (String) -> 
     val liberado = labirintoLiberado(l, estado.labirintos, estado.concluidos)
     val feito = l.id in estado.concluidos
     val situacao = when {
-        feito -> "Concluído"
-        liberado -> "Disponível"
+        feito -> "✓  Feito"
+        liberado -> "→  Jogar"
         else -> "Trancado · " + (motivoBloqueio(l, estado.labirintos, estado.concluidos) ?: "")
     }
-    val fundo = if (liberado) androidx.compose.ui.graphics.Color.White else Cores.Info
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .background(fundo, RoundedCornerShape(12.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .background(if (liberado) Cores.CartaA else Cores.Info)
+            .border(1.dp, if (liberado) Cores.Texto else Cores.CartaB)
             .clickable(enabled = liberado) { onAbrir(l.id) }
-            .padding(14.dp)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
-            Text("${l.ordem}. ${l.nome}", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = Cores.Texto)
+        Text(l.ordem.toString().padStart(2, '0'), Modifier.width(48.dp),
+            fontFamily = FontFamily.Serif, fontSize = 26.sp, color = Cores.Porta)
+        Column(Modifier.weight(1f)) {
+            Text(l.nome, fontSize = 19.sp, fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Bold, color = Cores.Texto)
             if (l.novaMecanica != null) Text("Novidade: ${l.novaMecanica}", fontSize = 13.sp, color = Cores.Texto)
-            Text(situacao, fontSize = 13.sp, color = if (feito) Cores.Jogador else Cores.Texto)
+            Text(situacao, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
+                color = if (feito) Color(0xFF486044) else Cores.Texto)
         }
     }
 }
