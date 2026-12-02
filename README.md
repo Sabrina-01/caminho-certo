@@ -8,14 +8,13 @@ Trabalho final de Programação de Dispositivos Móveis (Univali, Itajaí), prof
 
 ## Capturas de tela
 
-As quatro capturas do app em execução estão pendentes.
-
-| Arquivo previsto | O que precisa aparecer |
+| Menu de fases | Porta bloqueada |
 |---|---|
-| `docs/menu.png` | Menu com os níveis e o estado dos labirintos. |
-| `docs/porta-bloqueada.png` | Porta com a seta fora da orientação correta e aviso visível após a tentativa de atravessar. |
-| `docs/giro.png` | Carta após pisar no ícone de giro, com a orientação alterada. |
-| `docs/outro-lado.png` | Face B do labirinto após passar pelo ícone de virar. |
+| <img src="https://github.com/user-attachments/assets/63196d0d-51ce-45e9-af57-6bd23fecb5bb" alt="Menu com capítulos e fases" width="250"> | <img src="https://github.com/user-attachments/assets/25a87568-1d8f-4724-b863-ab4c292cbacc" alt="Porta bloqueada pela orientação da seta" width="250"> |
+
+| Giro de 90° | Outro lado da carta |
+|---|---|
+| <img src="https://github.com/user-attachments/assets/6928004a-b1b2-4d5b-a006-8d224824bcdc" alt="Carta girada em 90°" width="250"> | <img src="https://github.com/user-attachments/assets/621e4461-09a3-4472-ae67-fa29c3f22899" alt="Face B após virar a carta" width="250"> |
 
 ## Como jogar
 
@@ -132,6 +131,8 @@ O código deste projeto foi desenvolvido com ajuda do Claude (Anthropic), um ass
 - A compilação (assembleDebug) também foi executada com sucesso nesse ambiente. O APK gerado não declara permissão de internet.
 - Depois, o Dhavi fez alterações apenas em comentários e documentação (pacote domain/, README, EQUIPE.md e docs/). Foi conferido, comparando com a versão anterior, que nenhuma linha de código mudou.
 - Em 2 de dezembro de 2026, após a correção do painel de dicas, Sabrina testou o app no emulador Pixel 4 XL (API 29) do Android Studio e em um celular Android físico. O app funcionou nos dois ambientes.
+
+- Na cópia local usada para testar no Android Studio, a equipe executou `testDebugUnitTest assembleDebug` pelo Gradle. O terminal registrou `BUILD SUCCESSFUL` em 33 segundos.
 
 ## Equipe
 
